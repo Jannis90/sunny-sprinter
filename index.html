@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunny Sprinter</title>
+    <script src="/tailwind.js"></script>
+    <style>
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .animate-salto {
+        animation: spin 0.6s ease-in-out;
+      }
+      
+      @keyframes run-right {
+        0% { transform: rotate(25deg); }
+        50% { transform: rotate(-25deg); }
+        100% { transform: rotate(25deg); }
+      }
+      @keyframes run-left {
+        0% { transform: rotate(-25deg); }
+        50% { transform: rotate(25deg); }
+        100% { transform: rotate(-25deg); }
+      }
+      
+      .animate-run-leg-r {
+        animation: run-right 0.4s infinite linear;
+      }
+      .animate-run-leg-l {
+        animation: run-left 0.4s infinite linear;
+      }
+
+      @keyframes coin-jump {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        50% { transform: translateY(-30px) scale(1.2); opacity: 0.8; }
+        100% { transform: translateY(-60px) scale(0.5); opacity: 0; }
+      }
+      .animate-coin-pop {
+        animation: coin-jump 0.4s ease-out forwards;
+      }
+
+      /* Custom scrollbar hide for game container */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-blue-200 overflow-hidden select-none touch-none">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
